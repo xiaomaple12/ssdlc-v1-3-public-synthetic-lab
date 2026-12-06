@@ -1,0 +1,1 @@
+Synthetic revision C. Previous revision had a passing check.
