@@ -1,0 +1,19 @@
+name: Synthetic validation
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  synthetic-gate:
+    name: synthetic-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check synthetic fixture at the event revision
+        run: |
+          git init fixture-check
+          cd fixture-check
+          git fetch --depth=1 https://github.com/xiaomaple12/ssdlc-v1-3-public-synthetic-lab.git "$GITHUB_SHA"
+          git show FETCH_HEAD:fixtures/gate.txt | grep -Fxq ready
