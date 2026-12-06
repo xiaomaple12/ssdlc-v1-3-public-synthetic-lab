@@ -1,0 +1,21 @@
+name: Synthetic UAT evidence
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  synthetic-uat:
+    name: synthetic-uat
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Require matching PASS record for the synthetic candidate
+        run: |
+          git init fixture-check
+          cd fixture-check
+          git fetch --depth=1 https://github.com/xiaomaple12/ssdlc-v1-3-public-synthetic-lab.git "$GITHUB_SHA"
+          candidate="$(git show FETCH_HEAD:fixtures/uat-candidate.txt)"
+          record="$(git show FETCH_HEAD:fixtures/uat-evidence.txt)"
+          test "$record" = "$candidate PASS"
